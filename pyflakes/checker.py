@@ -1822,11 +1822,11 @@ class Checker:
         for key in duplicate_keys:
             key_indices = [i for i, i_key in enumerate(keys) if i_key == key]
 
-            values = collections.Counter(
+            values = {
                 convert_to_value(node.values[index])
                 for index in key_indices
-            )
-            if any(count == 1 for value, count in values.items()):
+            }
+            if len(values) > 1:
                 for key_index in key_indices:
                     key_node = node.keys[key_index]
                     if isinstance(key, VariableKey):
