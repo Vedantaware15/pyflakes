@@ -15,6 +15,30 @@ class Test(TestCase):
             m.MultiValueRepeatedKeyLiteral,
         )
 
+    def test_duplicate_keys_with_repeated_different_values(self):
+        self.flakes(
+            "{'mode': 'read', 'mode': 'read', 'mode': 'write', 'mode': 'write'}",
+            m.MultiValueRepeatedKeyLiteral,
+            m.MultiValueRepeatedKeyLiteral,
+            m.MultiValueRepeatedKeyLiteral,
+            m.MultiValueRepeatedKeyLiteral,
+        )
+
+    def test_duplicate_variable_keys_with_repeated_different_values(self):
+        self.flakes(
+            """
+            key = 'mode'
+            {key: 'read', key: 'read', key: 'write', key: 'write'}
+            """,
+            m.MultiValueRepeatedKeyVariable,
+            m.MultiValueRepeatedKeyVariable,
+            m.MultiValueRepeatedKeyVariable,
+            m.MultiValueRepeatedKeyVariable,
+        )
+
+    def test_no_duplicate_key_error_repeated_same_value(self):
+        self.flakes("{'mode': 'read', 'mode': 'read', 'mode': 'read', 'mode': 'read'}")
+
     def test_duplicate_keys_bytes_vs_unicode_py3(self):
         self.flakes("{b'a': 1, u'a': 2}")
 
